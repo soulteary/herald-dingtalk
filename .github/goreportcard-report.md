@@ -1,11 +1,11 @@
 # Go Report Card
 
-**Grade: A+** (99.5%)
+**Grade: A+** (100.0%)
 
 | Metric | Value |
 | ------ | ----- |
 | Files | 26 |
-| Issues | 1 |
+| Issues | 0 |
 
 ## Checks
 
@@ -13,17 +13,12 @@
 | ----- | ----- |
 | gofmt | 100% |
 | go_vet | 100% |
-| gocyclo | 96% |
+| gocyclo | 100% |
 | ineffassign | 100% |
 | license | 100% |
 | misspell | 100% |
 
-## Issues
-
-### gocyclo
-
-- `internal/dingtalk/client_test.go`
-  - Line 821: cyclomatic complexity 18 for function TestWaitingCallerCanCancelWithoutAbortingLeader
+No issues found. Nice work!
 
 ---
 
