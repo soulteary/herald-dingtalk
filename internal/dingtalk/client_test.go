@@ -818,6 +818,15 @@ func (c *observedDoneContext) Done() <-chan struct{} {
 	return c.Context.Done()
 }
 
+func awaitRefreshSignal(t *testing.T, signal <-chan struct{}, message string) {
+	t.Helper()
+	select {
+	case <-signal:
+	case <-time.After(5 * time.Second):
+		t.Fatal(message)
+	}
+}
+
 func TestWaitingCallerCanCancelWithoutAbortingLeader(t *testing.T) {
 	leaderStarted := make(chan struct{})
 	release := make(chan struct{})
@@ -842,21 +851,13 @@ func TestWaitingCallerCanCancelWithoutAbortingLeader(t *testing.T) {
 		}
 		leaderDone <- err
 	}()
-	select {
-	case <-leaderStarted:
-	case <-time.After(5 * time.Second):
-		t.Fatal("leader did not start")
-	}
+	awaitRefreshSignal(t, leaderStarted, "leader did not start")
 	base, cancelWaiter := context.WithCancel(context.Background())
 	defer cancelWaiter()
 	waiterCtx := &observedDoneContext{Context: base, entered: make(chan struct{})}
 	waiterDone := make(chan error, 1)
 	go func() { _, err := client.getToken(waiterCtx); waiterDone <- err }()
-	select {
-	case <-waiterCtx.entered:
-	case <-time.After(5 * time.Second):
-		t.Fatal("caller did not join refresh")
-	}
+	awaitRefreshSignal(t, waiterCtx.entered, "caller did not join refresh")
 	cancelWaiter()
 	select {
 	case err := <-waiterDone:
