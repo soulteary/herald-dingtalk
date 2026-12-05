@@ -6,6 +6,10 @@ The project follows [Semantic Versioning](https://semver.org/). Release tags inc
 
 ## [Unreleased]
 
+## [1.2.10] - 2026-12-05
+
+This release updates the health-check, logging, and version modules linked into the DingTalk provider. [Dependency changes](docs/releases/v1.2.10.md)
+
 ## [1.2.9] - 2026-11-26
 
 ### Dependencies
