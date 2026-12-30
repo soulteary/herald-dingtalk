@@ -6,6 +6,10 @@ The project follows [Semantic Versioning](https://semver.org/). Release tags inc
 
 ## [Unreleased]
 
+## [1.2.13] - 2026-12-30
+
+The DingTalk provider now uses provider-kit v1.7.7 along with updated CLI, health check, logging and version modules. [Dependency changes](docs/releases/v1.2.13.md)
+
 ## [1.2.10] - 2026-12-05
 
 This release updates the health-check, logging, and version modules linked into the DingTalk provider. [Dependency changes](docs/releases/v1.2.10.md)
